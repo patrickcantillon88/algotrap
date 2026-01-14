@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useBiometrics } from '../hooks/useBiometrics';
 import { IntroSequence } from '../components/IntroSequence';
-import { Gamepad2, FileText, CheckCircle2, AlertTriangle, ChevronRight, Lock, Download, Eye, Shield, Zap, Info, Smartphone } from 'lucide-react';
+import { Gamepad2, FileText, CheckCircle2, AlertTriangle, ChevronRight, Lock, Download, Shield, Zap, Info, Smartphone } from 'lucide-react';
 import { useSession } from '../context/SessionContext';
 import { InstaTrapLayout } from './activities/insta-trap/layout';
 import { TapGame } from '../components/games/TapGame';
@@ -181,7 +181,7 @@ const Station3: React.FC = () => {
         return () => clearInterval(interval);
     }, [phase]);
 
-    const handleGameInteract = (data: { targetId: string; position: { x: number; y: number } }) => {
+    const handleGameInteract = (data: { x: number; y: number; timeSinceSpawn: number; targetId: string }) => {
         const target = GAME_TARGETS.find(t => t.id === data.targetId);
         if (target) {
             setDataTapped(prev => [...prev, target.text]);
