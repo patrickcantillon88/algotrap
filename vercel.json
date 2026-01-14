@@ -1,0 +1,41 @@
+{
+    "outputDirectory": "dist",
+    "rewrites": [
+        {
+            "source": "/lks2/((?!assets/|.*\\..*).*)",
+            "destination": "/lks2/index.html"
+        },
+        {
+            "source": "/y5/((?!assets/|.*\\..*).*)",
+            "destination": "/y5/index.html"
+        },
+        {
+            "source": "/y6-original/((?!assets/|.*\\..*).*)",
+            "destination": "/y6-original/index.html"
+        },
+        {
+            "source": "/y6-v2/((?!assets/|.*\\..*).*)",
+            "destination": "/y6-v2/index.html"
+        },
+        {
+            "source": "/data-defense/((?!assets/|.*\\..*).*)",
+            "destination": "/data-defense/index.html"
+        },
+        {
+            "source": "/engagement-engineer/((?!assets/|.*\\..*).*)",
+            "destination": "/engagement-engineer/index.html"
+        },
+        {
+            "source": "/echo-chamber/((?!assets/|.*\\..*).*)",
+            "destination": "/echo-chamber/index.html"
+        },
+        {
+            "source": "/starters/((?!assets/|.*\\..*).*)",
+            "destination": "/starters/index.html"
+        },
+        {
+            "source": "/((?!lks2/|y5/|y6-original/|y6-v2/|data-defense/|engagement-engineer/|echo-chamber/|starters/|assets/|.*\\..*).*)",
+            "destination": "/index.html"
+        }
+    ]
+}

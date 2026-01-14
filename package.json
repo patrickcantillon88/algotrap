@@ -1,0 +1,32 @@
+{
+    "name": "algo-trap-master",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "install:deps": "cd master-app && npm install && cd ../lks2 && npm install && cd ../y5 && npm install && cd ../y6-original && npm install && cd ../y6-v2 && npm install && cd ../data-defense && npm install && cd ../engagement-engineer && npm install && cd ../echo-chamber && npm install && cd ../starters && npm install",
+        "install:all": "npm install && npm run install:deps",
+        "postinstall": "npm run install:deps",
+        "dev:master": "cd master-app && npm run dev",
+        "dev:lks2": "cd lks2 && npm run dev",
+        "dev:y5": "cd y5 && npm run dev",
+        "dev:y6-orig": "cd y6-original && npm run dev",
+        "dev:y6-v2": "cd y6-v2 && npm run dev",
+        "dev:starters": "cd starters && npm run dev",
+        "dev": "npm-run-all --parallel dev:master dev:lks2 dev:y5 dev:y6-orig dev:y6-v2 dev:starters",
+        "build:master": "cd master-app && npm run build",
+        "build:lks2": "cd lks2 && npm run build",
+        "build:y5": "cd y5 && npm run build",
+        "build:y6-orig": "cd y6-original && npm run build",
+        "build:y6-v2": "cd y6-v2 && npm run build",
+        "build:data-defense": "cd data-defense && npm run build",
+        "build:engagement": "cd engagement-engineer && npm run build",
+        "build:echo": "cd echo-chamber && npm run build",
+        "build:starters": "cd starters && npm run build",
+        "build": "npm run build:master && npm run build:lks2 && npm run build:y5 && npm run build:y6-orig && npm run build:y6-v2 && npm run build:data-defense && npm run build:engagement && npm run build:echo && npm run build:starters",
+        "preview": "cd dist && npx serve ."
+    },
+    "devDependencies": {
+        "npm-run-all": "^4.1.5",
+        "serve": "^14.2.0"
+    }
+}
