@@ -622,7 +622,7 @@ const Station2: React.FC = () => {
                             </div>
 
                             <button
-                                onClick={() => window.location.href = '/station-3'}
+                                onClick={() => window.location.href = '/y6-original/station-3'}
                                 className="group bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white px-10 py-5 rounded-2xl font-black text-xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-indigo-900/30 mx-auto"
                             >
                                 <span>CONTINUE TO STATION 3</span>
