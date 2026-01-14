@@ -31,29 +31,37 @@ export function TapGame({ targets, duration, maxOnScreen, onComplete, onInteract
     const [timeLeft, setTimeLeft] = useState(duration);
     const [activeTargets, setActiveTargets] = useState<ActiveTarget[]>([]);
     const targetIdRef = useRef(0);
+    const targetsRef = useRef(targets);
 
-    const goodTargets = targets.filter((t) => t.points > 0);
-    const badTargets = targets.filter((t) => t.points < 0);
+    // Keep targets ref updated
+    useEffect(() => {
+        targetsRef.current = targets;
+    }, [targets]);
 
+    // Spawn targets at intervals
     useEffect(() => {
         if (timeLeft <= 0) return;
-        const spawnInterval = setInterval(() => {
-            if (activeTargets.length >= maxOnScreen) return;
-            const isGood = Math.random() < 0.7;
-            const targetSet = isGood ? goodTargets : badTargets;
-            if (targetSet.length === 0) return;
 
-            const target = targetSet[Math.floor(Math.random() * targetSet.length)];
-            setActiveTargets((prev) => [...prev, {
-                id: `t-${targetIdRef.current++}`,
-                target,
-                x: Math.random() * 70 + 15,
-                y: Math.random() * 60 + 20,
-                appearedAt: Date.now()
-            }]);
+        const spawnInterval = setInterval(() => {
+            setActiveTargets((prev) => {
+                if (prev.length >= maxOnScreen) return prev;
+
+                const availableTargets = targetsRef.current;
+                if (availableTargets.length === 0) return prev;
+
+                const target = availableTargets[Math.floor(Math.random() * availableTargets.length)];
+                return [...prev, {
+                    id: `t-${targetIdRef.current++}`,
+                    target,
+                    x: Math.random() * 70 + 15,
+                    y: Math.random() * 60 + 20,
+                    appearedAt: Date.now()
+                }];
+            });
         }, 800);
+
         return () => clearInterval(spawnInterval);
-    }, [activeTargets.length, maxOnScreen, goodTargets, badTargets, timeLeft]);
+    }, [timeLeft, maxOnScreen]);
 
     useEffect(() => {
         // Disabled expiration logic per user request: items stay until clicked.
